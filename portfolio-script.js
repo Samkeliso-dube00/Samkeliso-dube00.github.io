@@ -123,24 +123,4 @@ contactForm.addEventListener("submit", (event) => {
   }, 5000);
 });
 
-/* =======================================================
-   VISITOR COUNTER (Temporary - localStorage)
-   Will be replaced with AWS Lambda + DynamoDB API call later
-======================================================== */
-
-const visitCounter = document.getElementById("visitCounter");
-
-// Get current count from localStorage
-let count = localStorage.getItem("portfolioVisits");
-
-if (!count) {
-  count = 1;
-} else {
-  count = parseInt(count) + 1;
-}
-
-// Save updated count
-localStorage.setItem("portfolioVisits", count);
-
-// Display count
-visitCounter.textContent = count;
+/* GNRCounter handles the shared website visitor statistics. */
