@@ -113,14 +113,36 @@ sections.forEach((section) => {
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
 
-contactForm.addEventListener("submit", (event) => {
+contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  formMessage.style.display = "block";
-  contactForm.reset();
 
-  setTimeout(() => {
-    formMessage.style.display = "none";
-  }, 5000);
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  const originalButtonText = submitButton.textContent;
+  submitButton.disabled = true;
+  submitButton.textContent = "Sending...";
+  formMessage.style.display = "none";
+
+  try {
+    const response = await fetch(contactForm.action, {
+      method: "POST",
+      body: new FormData(contactForm),
+      headers: { Accept: "application/json" }
+    });
+
+    if (!response.ok) {
+      throw new Error("Form submission failed");
+    }
+
+    formMessage.textContent = "Thank you! Your message has been sent successfully.";
+    formMessage.style.display = "block";
+    contactForm.reset();
+  } catch (error) {
+    formMessage.textContent = "Sorry, your message could not be sent. Please try again or email me directly.";
+    formMessage.style.display = "block";
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = originalButtonText;
+  }
 });
 
 /* GNRCounter handles the shared website visitor statistics. */
